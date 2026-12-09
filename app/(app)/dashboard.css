@@ -1,0 +1,112 @@
+/*
+  Dashboard-scoped theme. Applied via :has() so portalled UI (dropdowns,
+  mobile sidebar sheet) also picks up the tokens, without touching the
+  app-wide globals used by other routes.
+*/
+html:has(.svai-dashboard) {
+  --font-sans: var(--font-svai-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-svai-mono), ui-monospace, monospace;
+
+  --background: oklch(0.972 0.005 250);
+  --foreground: oklch(0.22 0.035 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.035 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.035 258);
+
+  --primary: oklch(0.76 0.165 62);
+  --primary-foreground: oklch(0.2 0.045 258);
+  --secondary: oklch(0.955 0.007 250);
+  --secondary-foreground: oklch(0.24 0.04 258);
+  --muted: oklch(0.955 0.007 250);
+  --muted-foreground: oklch(0.5 0.022 258);
+  --accent: oklch(0.955 0.007 250);
+  --accent-foreground: oklch(0.24 0.04 258);
+
+  --solar: oklch(0.76 0.165 62);
+  --solar-soft: oklch(0.96 0.04 75);
+  --solar-ink: oklch(0.5 0.13 55);
+  --wind: oklch(0.6 0.145 155);
+  --wind-soft: oklch(0.95 0.04 155);
+  --wind-ink: oklch(0.45 0.11 155);
+  --navy: oklch(0.22 0.05 258);
+  --map-land: oklch(0.34 0.05 258);
+
+  --border: oklch(0.915 0.007 250);
+  --input: oklch(0.915 0.007 250);
+  --ring: oklch(0.76 0.165 62);
+  --radius: 0.75rem;
+
+  --chart-1: var(--solar);
+  --chart-2: var(--wind);
+  --chart-3: oklch(0.22 0.05 258);
+  --chart-4: oklch(0.7 0.02 258);
+  --chart-5: oklch(0.85 0.01 258);
+
+  --sidebar: oklch(0.205 0.048 258);
+  --sidebar-foreground: oklch(0.82 0.02 258);
+  --sidebar-primary: oklch(0.76 0.165 62);
+  --sidebar-primary-foreground: oklch(0.2 0.045 258);
+  --sidebar-accent: oklch(0.27 0.05 258);
+  --sidebar-accent-foreground: oklch(0.98 0.005 258);
+  --sidebar-border: oklch(0.3 0.045 258);
+  --sidebar-ring: oklch(0.76 0.165 62);
+}
+
+/*
+  Dark variant. Selectors outrank the global `:root:not(.light)` dark block so
+  the brand palette survives system dark mode.
+*/
+html.dark:has(.svai-dashboard) {
+  --background: oklch(0.165 0.025 258);
+  --foreground: oklch(0.96 0.008 258);
+  --card: oklch(0.205 0.03 258);
+  --card-foreground: oklch(0.96 0.008 258);
+  --popover: oklch(0.215 0.03 258);
+  --popover-foreground: oklch(0.96 0.008 258);
+  --secondary: oklch(0.26 0.03 258);
+  --secondary-foreground: oklch(0.96 0.008 258);
+  --muted: oklch(0.25 0.03 258);
+  --muted-foreground: oklch(0.72 0.02 258);
+  --accent: oklch(0.26 0.03 258);
+  --accent-foreground: oklch(0.96 0.008 258);
+  --solar-soft: oklch(0.32 0.06 62);
+  --solar-ink: oklch(0.82 0.14 68);
+  --wind-soft: oklch(0.3 0.05 155);
+  --wind-ink: oklch(0.78 0.13 155);
+  --navy: oklch(0.28 0.06 258);
+  --map-land: oklch(0.48 0.05 258);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --chart-3: oklch(0.7 0.06 258);
+  --sidebar: oklch(0.14 0.03 258);
+  --sidebar-border: oklch(0.26 0.04 258);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light):has(.svai-dashboard) {
+    --background: oklch(0.165 0.025 258);
+    --foreground: oklch(0.96 0.008 258);
+    --card: oklch(0.205 0.03 258);
+    --card-foreground: oklch(0.96 0.008 258);
+    --popover: oklch(0.215 0.03 258);
+    --popover-foreground: oklch(0.96 0.008 258);
+    --secondary: oklch(0.26 0.03 258);
+    --secondary-foreground: oklch(0.96 0.008 258);
+    --muted: oklch(0.25 0.03 258);
+    --muted-foreground: oklch(0.72 0.02 258);
+    --accent: oklch(0.26 0.03 258);
+    --accent-foreground: oklch(0.96 0.008 258);
+    --solar-soft: oklch(0.32 0.06 62);
+    --solar-ink: oklch(0.82 0.14 68);
+    --wind-soft: oklch(0.3 0.05 155);
+    --wind-ink: oklch(0.78 0.13 155);
+    --navy: oklch(0.28 0.06 258);
+    --map-land: oklch(0.48 0.05 258);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 14%);
+    --chart-3: oklch(0.7 0.06 258);
+    --sidebar: oklch(0.14 0.03 258);
+    --sidebar-border: oklch(0.26 0.04 258);
+  }
+}
