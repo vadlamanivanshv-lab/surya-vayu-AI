@@ -1,112 +1,203 @@
-/*
-  Dashboard-scoped theme. Applied via :has() so portalled UI (dropdowns,
-  mobile sidebar sheet) also picks up the tokens, without touching the
-  app-wide globals used by other routes.
-*/
+/* SVAI complete dashboard theme — Solar Citrus / Wind Teal / Midnight */
 html:has(.svai-dashboard) {
+  color-scheme: light;
   --font-sans: var(--font-svai-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-svai-mono), ui-monospace, monospace;
-
-  --background: oklch(0.972 0.005 250);
-  --foreground: oklch(0.22 0.035 258);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.035 258);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.035 258);
-
-  --primary: oklch(0.76 0.165 62);
-  --primary-foreground: oklch(0.2 0.045 258);
-  --secondary: oklch(0.955 0.007 250);
-  --secondary-foreground: oklch(0.24 0.04 258);
-  --muted: oklch(0.955 0.007 250);
-  --muted-foreground: oklch(0.5 0.022 258);
-  --accent: oklch(0.955 0.007 250);
-  --accent-foreground: oklch(0.24 0.04 258);
-
-  --solar: oklch(0.76 0.165 62);
-  --solar-soft: oklch(0.96 0.04 75);
-  --solar-ink: oklch(0.5 0.13 55);
-  --wind: oklch(0.6 0.145 155);
-  --wind-soft: oklch(0.95 0.04 155);
-  --wind-ink: oklch(0.45 0.11 155);
-  --navy: oklch(0.22 0.05 258);
-  --map-land: oklch(0.34 0.05 258);
-
-  --border: oklch(0.915 0.007 250);
-  --input: oklch(0.915 0.007 250);
-  --ring: oklch(0.76 0.165 62);
-  --radius: 0.75rem;
-
-  --chart-1: var(--solar);
-  --chart-2: var(--wind);
-  --chart-3: oklch(0.22 0.05 258);
-  --chart-4: oklch(0.7 0.02 258);
-  --chart-5: oklch(0.85 0.01 258);
-
-  --sidebar: oklch(0.205 0.048 258);
-  --sidebar-foreground: oklch(0.82 0.02 258);
-  --sidebar-primary: oklch(0.76 0.165 62);
-  --sidebar-primary-foreground: oklch(0.2 0.045 258);
-  --sidebar-accent: oklch(0.27 0.05 258);
-  --sidebar-accent-foreground: oklch(0.98 0.005 258);
-  --sidebar-border: oklch(0.3 0.045 258);
-  --sidebar-ring: oklch(0.76 0.165 62);
+  --background: #f5f7f4;
+  --foreground: #172b35;
+  --card: #ffffff;
+  --card-foreground: #172b35;
+  --popover: #ffffff;
+  --popover-foreground: #172b35;
+  --primary: #f28c28;
+  --primary-foreground: #172b35;
+  --secondary: #e9f4ef;
+  --secondary-foreground: #174b43;
+  --muted: #edf2ef;
+  --muted-foreground: #65766f;
+  --accent: #dff3eb;
+  --accent-foreground: #145548;
+  --destructive: #c94b43;
+  --border: #dce7e1;
+  --input: #d4e0d9;
+  --ring: #f28c28;
+  --radius: 1rem;
+  --solar: #f28c28;
+  --solar-soft: #fff0dc;
+  --solar-ink: #9a4b08;
+  --wind: #159b78;
+  --wind-soft: #ddf5ec;
+  --wind-ink: #08634d;
+  --navy: #173442;
+  --map-land: #507c78;
+  --chart-1: #f28c28;
+  --chart-2: #159b78;
+  --chart-3: #315b70;
+  --chart-4: #7bb7a5;
+  --chart-5: #f4c477;
+  --sidebar: #122d3a;
+  --sidebar-foreground: #c8d9d8;
+  --sidebar-primary: #ffad4d;
+  --sidebar-primary-foreground: #1a3038;
+  --sidebar-accent: #1c4850;
+  --sidebar-accent-foreground: #f4fbf8;
+  --sidebar-border: #31505a;
+  --sidebar-ring: #ffad4d;
 }
-
-/*
-  Dark variant. Selectors outrank the global `:root:not(.light)` dark block so
-  the brand palette survives system dark mode.
-*/
-html.dark:has(.svai-dashboard) {
-  --background: oklch(0.165 0.025 258);
-  --foreground: oklch(0.96 0.008 258);
-  --card: oklch(0.205 0.03 258);
-  --card-foreground: oklch(0.96 0.008 258);
-  --popover: oklch(0.215 0.03 258);
-  --popover-foreground: oklch(0.96 0.008 258);
-  --secondary: oklch(0.26 0.03 258);
-  --secondary-foreground: oklch(0.96 0.008 258);
-  --muted: oklch(0.25 0.03 258);
-  --muted-foreground: oklch(0.72 0.02 258);
-  --accent: oklch(0.26 0.03 258);
-  --accent-foreground: oklch(0.96 0.008 258);
-  --solar-soft: oklch(0.32 0.06 62);
-  --solar-ink: oklch(0.82 0.14 68);
-  --wind-soft: oklch(0.3 0.05 155);
-  --wind-ink: oklch(0.78 0.13 155);
-  --navy: oklch(0.28 0.06 258);
-  --map-land: oklch(0.48 0.05 258);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --chart-3: oklch(0.7 0.06 258);
-  --sidebar: oklch(0.14 0.03 258);
-  --sidebar-border: oklch(0.26 0.04 258);
+html:has(.svai-dashboard) body { background: var(--background); color: var(--foreground); }
+.svai-dashboard {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(242,140,40,.10), transparent 26rem),
+    radial-gradient(ellipse at 6% 48%, rgba(21,155,120,.07), transparent 30rem),
+    #f5f7f4;
+  color: var(--foreground);
 }
-
-@media (prefers-color-scheme: dark) {
-  html:not(.light):has(.svai-dashboard) {
-    --background: oklch(0.165 0.025 258);
-    --foreground: oklch(0.96 0.008 258);
-    --card: oklch(0.205 0.03 258);
-    --card-foreground: oklch(0.96 0.008 258);
-    --popover: oklch(0.215 0.03 258);
-    --popover-foreground: oklch(0.96 0.008 258);
-    --secondary: oklch(0.26 0.03 258);
-    --secondary-foreground: oklch(0.96 0.008 258);
-    --muted: oklch(0.25 0.03 258);
-    --muted-foreground: oklch(0.72 0.02 258);
-    --accent: oklch(0.26 0.03 258);
-    --accent-foreground: oklch(0.96 0.008 258);
-    --solar-soft: oklch(0.32 0.06 62);
-    --solar-ink: oklch(0.82 0.14 68);
-    --wind-soft: oklch(0.3 0.05 155);
-    --wind-ink: oklch(0.78 0.13 155);
-    --navy: oklch(0.28 0.06 258);
-    --map-land: oklch(0.48 0.05 258);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 14%);
-    --chart-3: oklch(0.7 0.06 258);
-    --sidebar: oklch(0.14 0.03 258);
-    --sidebar-border: oklch(0.26 0.04 258);
+.svai-dashboard [data-sidebar="sidebar"] {
+  background: linear-gradient(165deg, #102b38 0%, #173e49 58%, #104c46 100%);
+  color: #dceae5;
+  border-color: #31505a;
+  box-shadow: 12px 0 40px rgba(17,48,57,.12);
+}
+.svai-dashboard [data-sidebar="sidebar"] [data-slot="sidebar-group-label"] {
+  color: #86aaa4;
+  font-size: .67rem;
+  letter-spacing: .14em;
+  font-weight: 800;
+}
+.svai-dashboard [data-sidebar="sidebar"] [data-slot="sidebar-menu-button"] {
+  min-height: 2.7rem;
+  border-radius: .85rem;
+  color: #c8d9d8;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.svai-dashboard [data-sidebar="sidebar"] [data-slot="sidebar-menu-button"]:hover {
+  color: #fff;
+  background: rgba(255,255,255,.09);
+  transform: translateX(2px);
+}
+.svai-dashboard [data-sidebar="sidebar"] [data-slot="sidebar-menu-button"][data-active="true"] {
+  color: #18313a;
+  background: linear-gradient(100deg, #ffb24f, #f28c28);
+  box-shadow: 0 8px 22px rgba(242,140,40,.22);
+  font-weight: 800;
+}
+.svai-dashboard [data-sidebar="sidebar"] [data-slot="sidebar-menu-button"][data-active="true"] svg { color: #173442; }
+.svai-dashboard header {
+  background: rgba(255,255,255,.88);
+  border-bottom: 1px solid #dce7e1;
+  box-shadow: 0 4px 24px rgba(20,54,56,.04);
+  backdrop-filter: blur(16px);
+}
+.svai-dashboard main { max-width: 1600px; }
+.svai-welcome {
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 1.65rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,205,124,.5), transparent 15rem),
+    radial-gradient(circle at 75% 110%, rgba(71,205,159,.35), transparent 20rem),
+    linear-gradient(118deg, #173442 0%, #20535a 56%, #16735e 100%);
+  box-shadow: 0 24px 60px rgba(23,52,66,.16);
+}
+.svai-welcome::after {
+  content: "☀";
+  position: absolute;
+  right: 8%;
+  top: -3.4rem;
+  color: rgba(255,190,94,.14);
+  font-size: 17rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.svai-welcome > * { position: relative; z-index: 1; }
+.svai-dashboard h1, .svai-dashboard h2, .svai-dashboard h3 { letter-spacing: -.035em; }
+.svai-dashboard section { border-radius: 1.25rem; }
+.svai-dashboard article {
+  border-radius: 1.25rem;
+  border-color: #dce7e1;
+  box-shadow: 0 8px 26px rgba(23,52,66,.045);
+}
+.svai-dashboard .svai-mode-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid #d9e6df;
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(23,52,66,.07);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.svai-dashboard .svai-mode-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(23,52,66,.13);
+}
+.svai-dashboard .svai-mode-solar {
+  background: linear-gradient(155deg, #fff8ed 0%, #fff 58%);
+  border-color: #f2d4ad;
+}
+.svai-dashboard .svai-mode-wind {
+  background: linear-gradient(155deg, #eaf8f2 0%, #fff 58%);
+  border-color: #bce4d5;
+}
+.svai-dashboard .svai-mode-navy {
+  background: linear-gradient(155deg, #edf3fa 0%, #fff 58%);
+  border-color: #cbd9e8;
+}
+.svai-dashboard .svai-mode-solar:hover { border-color: #f28c28; box-shadow: 0 22px 48px rgba(242,140,40,.15); }
+.svai-dashboard .svai-mode-wind:hover { border-color: #159b78; box-shadow: 0 22px 48px rgba(21,155,120,.14); }
+.svai-dashboard .svai-mode-navy:hover { border-color: #527e9b; box-shadow: 0 22px 48px rgba(49,91,112,.14); }
+.svai-dashboard .svai-mode-preview {
+  border-radius: 1.1rem;
+  border: 1px solid rgba(30,70,70,.12);
+  box-shadow: 0 10px 25px rgba(23,52,66,.10);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.svai-dashboard .svai-mode-card:hover .svai-mode-preview { transform: scale(1.015); box-shadow: 0 16px 30px rgba(23,52,66,.13); }
+.svai-dashboard dl > div {
+  border: 1px solid #e0e9e3;
+  border-radius: 1.15rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(23,52,66,.045);
+  position: relative;
+  overflow: hidden;
+}
+.svai-dashboard dl > div:nth-child(1) { background: linear-gradient(145deg,#fff0dc,#fff 76%); border-color:#f3d3a9; }
+.svai-dashboard dl > div:nth-child(2) { background: linear-gradient(145deg,#ddf5ec,#fff 76%); border-color:#bce4d5; }
+.svai-dashboard dl > div:nth-child(3) { background: linear-gradient(145deg,#e8f0fa,#fff 76%); border-color:#cbd9e8; }
+.svai-dashboard dl > div:nth-child(4) { background: linear-gradient(145deg,#fdf0df,#fff 76%); border-color:#f3d3a9; }
+.svai-dashboard button, .svai-dashboard a, .svai-dashboard input, .svai-dashboard select {
+  transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.svai-dashboard button:focus-visible, .svai-dashboard a:focus-visible, .svai-dashboard input:focus-visible {
+  outline: 3px solid rgba(242,140,40,.55);
+  outline-offset: 3px;
+}
+.svai-dashboard button[class*="bg-primary"] {
+  background: linear-gradient(110deg,#ffb14b,#f28c28);
+  color: #19313a;
+  box-shadow: 0 8px 20px rgba(242,140,40,.20);
+  font-weight: 800;
+}
+.svai-dashboard button[class*="bg-primary"]:hover { filter: saturate(1.12) brightness(1.03); transform: translateY(-1px); }
+.svai-dashboard [data-slot="card"] {
+  border-color: #dce7e1;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 26px rgba(23,52,66,.045);
+}
+.svai-dashboard [data-slot="input"], .svai-dashboard input {
+  border-radius: .85rem;
+  background: #fff;
+  border-color: #d4e0d9;
+}
+@media (max-width: 768px) {
+  .svai-welcome { min-height: 0; border-radius: 1.25rem; }
+  .svai-dashboard main { gap: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svai-dashboard *, .svai-dashboard *::before, .svai-dashboard *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }

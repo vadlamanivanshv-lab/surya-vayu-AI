@@ -38,7 +38,7 @@ const toneStyles = {
 
 function SitePreview() {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted">
+    <div className="svai-mode-preview relative aspect-[16/10] overflow-hidden rounded-xl border border-border/70 bg-muted shadow-inner">
       <Image
         src="/images/india-map-preview.png"
         alt="Preview of the India map used for site selection"
@@ -69,7 +69,7 @@ const liveReadings = [
 
 function LivePreview() {
   return (
-    <div className="flex aspect-[16/10] flex-col gap-2 rounded-lg border border-border bg-muted p-3">
+    <div className="svai-mode-preview flex aspect-[16/10] flex-col gap-2 rounded-xl border border-border/70 bg-gradient-to-br from-muted to-card p-3 shadow-inner">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <CloudSun className="size-3.5" aria-hidden="true" />
@@ -100,7 +100,7 @@ function LivePreview() {
 
 function DataPreview() {
   return (
-    <div className="flex aspect-[16/10] flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-border bg-muted p-4 text-center">
+    <div className="svai-mode-preview flex aspect-[16/10] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-primary/30 bg-gradient-to-br from-muted via-card to-primary/5 p-4 text-center transition-colors group-hover:border-primary/60">
       <span className="flex size-10 items-center justify-center rounded-full bg-card shadow-sm">
         <Upload className="size-5 text-navy" aria-hidden="true" />
       </span>
@@ -158,6 +158,7 @@ const modes: Mode[] = [
       'Energy forecasting',
     ],
     cta: 'Open Live Mode',
+    href: '/live-mode',
     tone: 'wind',
     preview: <LivePreview />,
   },
@@ -176,6 +177,7 @@ const modes: Mode[] = [
       'Custom assessment',
     ],
     cta: 'Upload Your Data',
+    href: '/user-data',
     tone: 'navy',
     preview: <DataPreview />,
   },
@@ -193,7 +195,7 @@ export function ModeCards() {
         </p>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-5 xl:grid-cols-3">
         {modes.map((mode, index) => {
           const tone = toneStyles[mode.tone]
           return (
@@ -201,14 +203,14 @@ export function ModeCards() {
               key={mode.id}
               aria-labelledby={`${mode.id}-title`}
               style={{ animationDelay: `${index * 90}ms` }}
-              className="group relative flex flex-col gap-5 overflow-hidden rounded-xl border border-border bg-card p-5 shadow-xs transition-shadow animate-in fill-mode-both fade-in slide-in-from-bottom-2 duration-500 hover:shadow-md motion-reduce:animate-none"
+              className={`svai-mode-card svai-mode-${mode.tone} group relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 animate-in fill-mode-both fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none`}
             >
-              <span aria-hidden="true" className={cn('absolute inset-x-0 top-0 h-1', tone.bar)} />
+              <span aria-hidden="true" className={cn('absolute inset-x-0 top-0 h-1.5', tone.bar)} />
 
               <div className="flex items-start gap-3">
                 <span
                   className={cn(
-                    'flex size-11 shrink-0 items-center justify-center rounded-lg',
+                    'flex size-12 shrink-0 items-center justify-center rounded-2xl shadow-inner',
                     tone.tile,
                   )}
                 >
@@ -226,7 +228,7 @@ export function ModeCards() {
 
               {mode.preview}
 
-              <ul className="grid grid-cols-1 gap-x-3 gap-y-2 text-sm sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-x-3 gap-y-3 rounded-xl bg-muted/50 p-3 text-sm sm:grid-cols-2">
                 {mode.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2">
                     <Check className={cn('mt-0.5 size-4 shrink-0', tone.check)} aria-hidden="true" />
@@ -237,7 +239,7 @@ export function ModeCards() {
 
               <Button
                 variant={mode.tone === 'solar' ? 'default' : 'outline'}
-                className="mt-auto h-10 w-full justify-between font-semibold"
+                className="mt-auto h-11 w-full justify-between rounded-xl px-4 font-semibold shadow-sm transition-transform group-hover:translate-x-0.5"
                 {...(mode.href
                   ? { render: <Link href={mode.href} />, nativeButton: false }
                   : {})}
