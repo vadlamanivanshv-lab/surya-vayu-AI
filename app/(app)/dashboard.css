@@ -227,3 +227,67 @@ html.dark:has(.svai-dashboard) {
 .svai-dashboard dl > div:nth-child(4) { background: linear-gradient(145deg, color-mix(in oklch, var(--card) 82%, var(--wind) 18%), var(--card) 78%); }
 .svai-dashboard dl > div { position: relative; }
 .svai-dashboard dl > div::after { content: ""; position: absolute; inset: auto 1.1rem 0; height: 2px; border-radius: 99px; background: linear-gradient(90deg, var(--solar), var(--wind)); opacity: .8; }
+
+
+/* The root layout does not add .dark. Apply the hybrid palette for OS dark mode too. */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):has(.svai-dashboard) {
+    color-scheme: dark;
+    --background: oklch(0.145 0.035 255);
+    --foreground: oklch(0.97 0.01 90);
+    --card: oklch(0.205 0.045 255);
+    --card-foreground: oklch(0.97 0.01 90);
+    --popover: oklch(0.22 0.045 255);
+    --popover-foreground: oklch(0.97 0.01 90);
+    --primary: oklch(0.8 0.18 62);
+    --primary-foreground: oklch(0.16 0.035 255);
+    --secondary: oklch(0.25 0.045 255);
+    --secondary-foreground: oklch(0.97 0.01 90);
+    --muted: oklch(0.24 0.045 255);
+    --muted-foreground: oklch(0.78 0.025 245);
+    --accent: oklch(0.29 0.07 165);
+    --accent-foreground: oklch(0.97 0.01 90);
+    --border: oklch(0.38 0.045 255 / 78%);
+    --input: oklch(0.38 0.045 255);
+    --ring: oklch(0.8 0.18 62);
+    --solar: oklch(0.8 0.18 62);
+    --solar-soft: oklch(0.34 0.105 62);
+    --solar-ink: oklch(0.9 0.15 72);
+    --wind: oklch(0.74 0.15 166);
+    --wind-soft: oklch(0.29 0.085 166);
+    --wind-ink: oklch(0.84 0.13 166);
+    --navy: oklch(0.32 0.075 255);
+    --sidebar: oklch(0.105 0.035 255);
+    --sidebar-foreground: oklch(0.86 0.02 245);
+    --sidebar-primary: oklch(0.82 0.18 62);
+    --sidebar-primary-foreground: oklch(0.16 0.035 255);
+    --sidebar-accent: oklch(0.23 0.065 165);
+    --sidebar-accent-foreground: oklch(0.97 0.01 90);
+    --sidebar-border: oklch(0.32 0.045 255);
+    --sidebar-ring: oklch(0.8 0.18 62);
+    --chart-1: oklch(0.8 0.18 62);
+    --chart-2: oklch(0.74 0.15 166);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  html:not(.light):has(.svai-dashboard) .svai-mode-solar {
+    background: linear-gradient(145deg, oklch(0.25 0.07 62), oklch(0.19 0.04 255) 68%);
+    border-color: oklch(0.68 0.15 62 / 65%);
+  }
+  html:not(.light):has(.svai-dashboard) .svai-mode-wind {
+    background: linear-gradient(145deg, oklch(0.24 0.07 166), oklch(0.19 0.04 255) 68%);
+    border-color: oklch(0.62 0.13 166 / 65%);
+  }
+  html:not(.light):has(.svai-dashboard) .svai-mode-navy {
+    background: linear-gradient(145deg, oklch(0.25 0.07 245), oklch(0.19 0.04 255) 68%);
+    border-color: oklch(0.62 0.13 245 / 65%);
+  }
+  html:not(.light):has(.svai-dashboard) .svai-dashboard dl > div:nth-child(1),
+  html:not(.light):has(.svai-dashboard) .svai-dashboard dl > div:nth-child(3) {
+    background: linear-gradient(145deg, oklch(0.29 0.085 62), oklch(0.19 0.04 255) 78%);
+  }
+  html:not(.light):has(.svai-dashboard) .svai-dashboard dl > div:nth-child(2),
+  html:not(.light):has(.svai-dashboard) .svai-dashboard dl > div:nth-child(4) {
+    background: linear-gradient(145deg, oklch(0.27 0.075 166), oklch(0.19 0.04 255) 78%);
+  }
+}
