@@ -110,3 +110,31 @@ html.dark:has(.svai-dashboard) {
     --sidebar-border: oklch(0.26 0.04 258);
   }
 }
+
+
+/* Hybrid SVAI identity: deep renewable-energy navy with solar and wind accents. */
+.svai-welcome {
+  background:
+    radial-gradient(ellipse at 82% 18%, oklch(0.74 0.16 62 / 24%), transparent 34%),
+    linear-gradient(118deg, oklch(0.19 0.055 258) 0%, oklch(0.25 0.055 250) 58%, oklch(0.22 0.065 165) 100%);
+}
+.svai-dashboard :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.svai-dashboard article,
+.svai-dashboard section {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.svai-dashboard .group:hover {
+  border-color: color-mix(in oklch, var(--solar) 42%, var(--border));
+}
+@media (prefers-reduced-motion: reduce) {
+  .svai-dashboard *,
+  .svai-dashboard *::before,
+  .svai-dashboard *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
