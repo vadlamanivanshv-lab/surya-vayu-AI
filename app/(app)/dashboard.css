@@ -148,18 +148,6 @@ html:has(.svai-dashboard) {
   --wind: oklch(0.72 0.14 166);
   --ring: oklch(0.79 0.17 62);
 }
-html.dark:has(.svai-dashboard),
-@media (prefers-color-scheme: dark) {
-  html:not(.light):has(.svai-dashboard) {
-    --background: oklch(0.145 0.035 255);
-    --card: oklch(0.19 0.04 255);
-    --card-foreground: oklch(0.97 0.01 90);
-    --muted: oklch(0.235 0.04 255);
-    --muted-foreground: oklch(0.76 0.025 245);
-    --border: oklch(0.36 0.045 255 / 72%);
-    --sidebar: oklch(0.115 0.035 255);
-  }
-}
 html.dark:has(.svai-dashboard) {
   --background: oklch(0.145 0.035 255);
   --card: oklch(0.19 0.04 255);
@@ -232,3 +220,10 @@ html.dark:has(.svai-dashboard) {
 @media (prefers-reduced-motion: reduce) {
   .svai-dashboard .svai-mode-preview { transition: none; }
 }
+
+.svai-dashboard dl > div:nth-child(1) { background: linear-gradient(145deg, color-mix(in oklch, var(--card) 86%, var(--solar) 14%), var(--card) 75%); }
+.svai-dashboard dl > div:nth-child(2) { background: linear-gradient(145deg, color-mix(in oklch, var(--card) 86%, var(--wind) 14%), var(--card) 75%); }
+.svai-dashboard dl > div:nth-child(3) { background: linear-gradient(145deg, color-mix(in oklch, var(--card) 82%, var(--solar) 18%), var(--card) 78%); }
+.svai-dashboard dl > div:nth-child(4) { background: linear-gradient(145deg, color-mix(in oklch, var(--card) 82%, var(--wind) 18%), var(--card) 78%); }
+.svai-dashboard dl > div { position: relative; }
+.svai-dashboard dl > div::after { content: ""; position: absolute; inset: auto 1.1rem 0; height: 2px; border-radius: 99px; background: linear-gradient(90deg, var(--solar), var(--wind)); opacity: .8; }
