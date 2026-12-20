@@ -38,7 +38,7 @@ const toneStyles = {
 
 function SitePreview() {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border/70 bg-muted shadow-inner">
+    <div className="svai-mode-preview relative aspect-[16/10] overflow-hidden rounded-xl border border-border/70 bg-muted shadow-inner">
       <Image
         src="/images/india-map-preview.png"
         alt="Preview of the India map used for site selection"
@@ -69,7 +69,7 @@ const liveReadings = [
 
 function LivePreview() {
   return (
-    <div className="flex aspect-[16/10] flex-col gap-2 rounded-xl border border-border/70 bg-gradient-to-br from-muted to-card p-3 shadow-inner">
+    <div className="svai-mode-preview flex aspect-[16/10] flex-col gap-2 rounded-xl border border-border/70 bg-gradient-to-br from-muted to-card p-3 shadow-inner">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <CloudSun className="size-3.5" aria-hidden="true" />
@@ -100,7 +100,7 @@ function LivePreview() {
 
 function DataPreview() {
   return (
-    <div className="flex aspect-[16/10] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-primary/30 bg-gradient-to-br from-muted via-card to-primary/5 p-4 text-center transition-colors group-hover:border-primary/60">
+    <div className="svai-mode-preview flex aspect-[16/10] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-primary/30 bg-gradient-to-br from-muted via-card to-primary/5 p-4 text-center transition-colors group-hover:border-primary/60">
       <span className="flex size-10 items-center justify-center rounded-full bg-card shadow-sm">
         <Upload className="size-5 text-navy" aria-hidden="true" />
       </span>
@@ -203,7 +203,7 @@ export function ModeCards() {
               key={mode.id}
               aria-labelledby={`${mode.id}-title`}
               style={{ animationDelay: `${index * 90}ms` }}
-              className="group relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 animate-in fill-mode-both fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none"
+              className={`svai-mode-card svai-mode-${mode.tone} group relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 animate-in fill-mode-both fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none`}
             >
               <span aria-hidden="true" className={cn('absolute inset-x-0 top-0 h-1.5', tone.bar)} />
 
