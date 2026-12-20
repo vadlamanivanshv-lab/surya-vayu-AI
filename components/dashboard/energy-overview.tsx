@@ -52,17 +52,17 @@ export function EnergyOverview() {
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5 shadow-xs"
+            className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg"
           >
             <div className="flex items-center justify-between">
               <dt className="text-sm font-medium text-muted-foreground">{kpi.label}</dt>
-              <span className={cn('flex size-8 items-center justify-center rounded-md', kpi.tile)}>
+              <span className={cn('flex size-10 items-center justify-center rounded-xl ring-1 ring-black/5 transition-transform group-hover:scale-105', kpi.tile)}>
                 <kpi.icon className="size-4" aria-hidden="true" />
               </span>
             </div>
             <dd className="flex flex-col gap-2">
               <span className="flex items-baseline gap-1.5">
-                <span className="font-mono text-3xl font-medium tracking-tight">{kpi.value}</span>
+                <span className="font-mono text-3xl font-semibold tracking-tight">{kpi.value}</span>
                 {kpi.unit ? (
                   <span className="text-xs text-muted-foreground">{kpi.unit}</span>
                 ) : null}
